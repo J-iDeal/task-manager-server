@@ -72,7 +72,9 @@ public class UserService {
                 });
         // 3. 更新需要修改的字段
         dbUser.setUsername(user.getUsername());
-        dbUser.setPassword(user.getPassword());
+        if (user.getPassword() != null && !user.getPassword().isEmpty()) {
+            dbUser.setPassword(user.getPassword());
+        }
         dbUser.setAge(user.getAge());
         // 4. 保存
         return userRepository.save(dbUser);
